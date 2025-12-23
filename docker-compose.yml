@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  website:
+    container_name: react
+    build: .
+    ports:
+      - "8080:3000"
+    restart: always
+    networks:
+      - private-elk
+      - public-elk
+  
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "4500:4000"
+    depends_on:
+      - website
+    networks:
+      - private-elk
+      - public-elk
+    env_file:
+    - ./backend/.env
+
+networks:
+  private-elk:
+    external: true
+  public-elk:
+    external: true

@@ -1,0 +1,20 @@
+# ใช้ Node เวอร์ชัน LTS
+FROM node:20-alpine
+
+# ตั้ง working directory
+WORKDIR /app
+
+# Copy package.json ก่อนเพื่อลดเวลาการ build layer
+COPY package*.json ./
+
+# ติดตั้ง dependencies
+RUN npm install
+
+# Copy source code ทั้งหมด
+COPY . .
+
+# เปิด port ที่ backend ใช้
+EXPOSE 4000
+
+# สั่งรัน backend
+CMD ["node", "server.js"]
